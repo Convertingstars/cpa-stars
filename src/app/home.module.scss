@@ -1,25 +1,5 @@
 @use 'tokens' as *;
 
-.split {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: 60px;
-
-  @include mobile {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-}
-
-.reverse {
-  @include mobile {
-    > :first-child {
-      order: 2;
-    }
-  }
-}
-
 .body {
   font-size: 16px;
   line-height: 24px;
@@ -37,7 +17,7 @@
 
   @include mobile {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 15px;
   }
 }
 
@@ -66,8 +46,10 @@
   max-width: 527px;
   justify-self: end;
 
+  // old site: 90% wide, aligned right
   @include mobile {
-    justify-self: center;
+    width: 90%;
+    max-width: none;
   }
 }
 
@@ -75,6 +57,10 @@
 .features {
   padding: 100px 0 91px;
   background: $c-light;
+
+  @include mobile {
+    padding: 50px 0;
+  }
 }
 
 .featureGrid {
@@ -100,8 +86,14 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  // old site: 2 columns with 30px between them, no gap between rows
   @include mobile {
-    gap: 30px 16px;
+    gap: 0 30px;
+    padding-inline: 2 * $gutter;
+
+    img {
+      margin-bottom: 15px;
+    }
   }
 }
 
@@ -138,9 +130,12 @@
   }
 
   @include mobile {
-    padding: 70px 0 160px;
-    background-size: 180% auto;
+    padding: 96px 0 171px;
   }
+}
+
+.howHeading > p:first-child {
+  margin-bottom: 19px;
 }
 
 .howGrid {
@@ -149,7 +144,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: 969px;
-  margin: 51px auto 0;
+  margin: 50px auto 0;
 
   li {
     padding: 6px 15px 29px;
@@ -176,12 +171,10 @@
   @include mobile {
     grid-template-columns: 1fr;
 
-    li {
-      padding-bottom: 20px;
-    }
+    margin-top: 51px;
 
-    p {
-      max-width: none;
+    li {
+      padding: 6px 10px 15px;
     }
   }
 }
@@ -195,6 +188,15 @@
   h2 {
     font-weight: 400;
   }
+
+  // old site: fixed 387px block with the text centered vertically
+  @include mobile {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 387px;
+    padding: 0;
+  }
 }
 
 .rotatorLead {
@@ -202,6 +204,10 @@
   font-size: 24px;
   line-height: 36px;
   letter-spacing: -0.5px;
+
+  @include mobile {
+    font-size: 20px;
+  }
 }
 
 .rotatorWord {
@@ -216,7 +222,8 @@
   }
 
   @include mobile {
-    font-size: 48px;
+    margin-top: 39px;
+    font-size: 30px;
   }
 }
 
@@ -253,6 +260,7 @@
 
   @include mobile {
     grid-template-columns: 1fr;
+    gap: 15px;
   }
 }
 
@@ -273,9 +281,14 @@
   align-items: center;
   column-gap: 30px;
 
+  // old site on mobile: text first, the picture right under the list, full width
   @include mobile {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 0;
+
+    > img {
+      order: 2;
+    }
 
     & + & {
       margin-top: 50px;
@@ -290,11 +303,19 @@
 .audienceImg {
   width: 100%;
   max-width: 555px;
+
+  @include mobile {
+    max-width: none;
+  }
 }
 
 // the "For Partners" picture is wider and sticks out of the container on the right
 .audienceImgWide {
   max-width: 605px;
+
+  @include mobile {
+    max-width: none;
+  }
 
   @media (min-width: 1025px) {
     width: calc(100% + 50px);

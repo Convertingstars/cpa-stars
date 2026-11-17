@@ -103,3 +103,25 @@
     padding: 80px 24px 30px;
   }
 }
+
+// Mobile, like the old site: full-width square cards, 360px high
+@include mobile {
+  .card {
+    max-width: none;
+  }
+
+  .inner {
+    aspect-ratio: auto;
+    height: 360px;
+  }
+}
+
+@media (hover: none) and (max-width: $bp-mobile) {
+  .inner {
+    height: auto;
+  }
+
+  .front {
+    height: 360px;
+  }
+}

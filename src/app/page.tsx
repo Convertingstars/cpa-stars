@@ -75,7 +75,7 @@ export default function HomePage() {
 
       <section className={s.how}>
         <div className="container">
-          <SectionHeading eyebrow="Affiliate platform" title="How does it work?" tone="dark" align="center" />
+          <SectionHeading eyebrow="Affiliate platform" title="How does it work?" tone="dark" align="center" className={s.howHeading} />
           <ul className={s.howGrid}>
             {HOW.map((h) => (
               <li key={h.title}>
@@ -124,7 +124,7 @@ export default function HomePage() {
 
       <section className={s.audience}>
         <div className={`container ${s.audienceRow}`}>
-          <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 90vw, 555px" className={s.audienceImg} />
+          <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 100vw, 555px" className={s.audienceImg} />
           <div>
             <SectionHeading title="For Webmasters" className={s.audienceHeading} />
             <ArrowList
@@ -139,7 +139,7 @@ export default function HomePage() {
             />
           </div>
         </div>
-        <div className={`container ${s.audienceRow} ${s.reverse}`}>
+        <div className={`container ${s.audienceRow}`}>
           <div>
             <SectionHeading title="For Partners" className={s.audienceHeading} />
             <ArrowList
@@ -153,7 +153,7 @@ export default function HomePage() {
               ]}
             />
           </div>
-          <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 90vw, 605px" className={`${s.audienceImg} ${s.audienceImgWide}`} />
+          <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 100vw, 605px" className={`${s.audienceImg} ${s.audienceImgWide}`} />
         </div>
       </section>
 

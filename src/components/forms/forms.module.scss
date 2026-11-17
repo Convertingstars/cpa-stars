@@ -12,6 +12,11 @@
 
   @include mobile {
     grid-template-columns: 1fr;
+
+    // old site: a bit more space above the message field
+    > .grow {
+      margin-top: 10px;
+    }
   }
 }
 
