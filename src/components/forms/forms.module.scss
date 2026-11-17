@@ -39,7 +39,7 @@
   transition: border-color 0.2s;
 
   &::placeholder {
-    color: #8b8b8b;
+    color: #a6a6a6;
   }
 
   // same as the old site (Litho theme)
@@ -55,8 +55,8 @@
 
 .textarea {
   min-height: 200px;
-  height: 100%;
-  resize: vertical;
+  height: 200px;
+  resize: none;
 }
 
 .select {
@@ -69,6 +69,27 @@
 // intl-tel-input wraps the input: make it full width and keep our look
 .phone :global(.iti) {
   width: 100%;
+}
+
+// old-site order inside the country button: flag, dial code, arrow
+.phone :global(.iti__selected-country) {
+  display: flex;
+  align-items: center;
+  padding-left: 8px;
+}
+
+.phone :global(.iti__selected-country-primary) {
+  display: contents;
+}
+
+.phone :global(.iti__selected-dial-code) {
+  order: 1;
+  margin-left: 5px;
+}
+
+.phone :global(.iti__arrow) {
+  order: 2;
+  margin: 0 6px 0 6px;
 }
 
 .error {
@@ -88,9 +109,9 @@
   color: $c-text;
 
   input {
-    margin-top: 4px;
-    width: 14px;
-    height: 14px;
+    margin: 4px 0 0;
+    width: 13px;
+    height: 13px;
     accent-color: $c-purple;
   }
 
@@ -229,6 +250,11 @@
 
   .submit {
     flex-shrink: 0;
+  }
+
+  // like the old site: the button looks inactive until the terms are accepted
+  &:has(input[type='checkbox']:not(:checked)) .submit {
+    opacity: 0.6;
   }
 
   .consent {

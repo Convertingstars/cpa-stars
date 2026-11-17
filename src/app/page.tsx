@@ -123,12 +123,11 @@ export default function HomePage() {
       </section>
 
       <section className={s.audience}>
-        <div className={`container ${s.split}`}>
-          <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 90vw, 560px" className={s.audienceImg} />
+        <div className={`container ${s.audienceRow}`}>
+          <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 90vw, 555px" className={s.audienceImg} />
           <div>
-            <SectionHeading title="For Webmasters" />
+            <SectionHeading title="For Webmasters" className={s.audienceHeading} />
             <ArrowList
-              size="sm"
               items={[
                 'Providing quality traffic',
                 'Analysis and complete testing of the product',
@@ -140,11 +139,10 @@ export default function HomePage() {
             />
           </div>
         </div>
-        <div className={`container ${s.split} ${s.reverse}`}>
+        <div className={`container ${s.audienceRow} ${s.reverse}`}>
           <div>
-            <SectionHeading title="For Partners" />
+            <SectionHeading title="For Partners" className={s.audienceHeading} />
             <ArrowList
-              size="sm"
               items={[
                 'Wide range of segments and verticals',
                 'Products with foreign GEOs and cross-platform',
@@ -155,13 +153,13 @@ export default function HomePage() {
               ]}
             />
           </div>
-          <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 90vw, 560px" className={s.audienceImg} />
+          <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 90vw, 605px" className={`${s.audienceImg} ${s.audienceImgWide}`} />
         </div>
       </section>
 
       <section className={s.contact} id="contact">
-        <div className="container">
-          <SectionHeading title="Get in touch with us" align="center" />
+        <div className={`container ${s.contactInner}`}>
+          <SectionHeading title="Get in touch with us" align="center" className={s.contactHeading} />
           <ContactForm />
         </div>
       </section>

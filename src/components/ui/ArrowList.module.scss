@@ -1,13 +1,14 @@
 @use 'tokens' as *;
 
+// Same as the Elementor icon list of the old site: 18px icon box, 5px gap, 20px between items.
 .list {
   display: grid;
-  gap: 18px;
+  gap: 20px;
 
   li {
     display: grid;
-    grid-template-columns: 13px 1fr;
-    gap: 10px;
+    grid-template-columns: 18px 1fr;
+    column-gap: 5px;
     align-items: start;
   }
 }
@@ -24,6 +25,7 @@
 }
 
 .arrow {
-  margin-top: 6px;
-  color: $c-purple;
+  margin-top: 3px;
+  justify-self: center;
+  color: #ae5fff;
 }

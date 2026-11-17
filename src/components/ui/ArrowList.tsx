@@ -4,8 +4,11 @@ import styles from './ArrowList.module.scss';
 
 export function Arrow({ className }: { className?: string }) {
   return (
-    <svg className={className} width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
-      <path d="M1 6.5h11M6.5 1l5.5 5.5L6.5 12" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    <svg className={className} width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+      <path
+        d="M1 5.25a.75.75 0 0 0 0 1.5v-1.5Zm10.53 1.28a.75.75 0 0 0 0-1.06L6.76.7a.75.75 0 0 0-1.06 1.06L9.94 6 5.7 10.24a.75.75 0 1 0 1.06 1.06l4.77-4.77ZM1 6.75h10v-1.5H1v1.5Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }

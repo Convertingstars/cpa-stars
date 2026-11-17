@@ -149,10 +149,10 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: 969px;
-  margin: 55px auto 0;
+  margin: 51px auto 0;
 
   li {
-    padding: 6px 15px 25px;
+    padding: 6px 15px 29px;
   }
 
   h3 {
@@ -258,20 +258,58 @@
 
 /* For webmasters / partners */
 .audience {
-  padding: 60px 0 40px;
+  padding: 100px 0 136px;
 
-  > div + div {
-    margin-top: 40px;
+  @include tablet {
+    padding: 70px 0;
   }
+}
+
+// image and text side by side in a 1140px container, like the old site
+.audienceRow {
+  max-width: 1140px + 2 * $gutter;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 30px;
+
+    & + & {
+      margin-top: 50px;
+    }
+  }
+}
+
+.audienceHeading {
+  margin-bottom: 26px;
 }
 
 .audienceImg {
   width: 100%;
-  max-width: 440px;
-  justify-self: center;
+  max-width: 555px;
+}
+
+// the "For Partners" picture is wider and sticks out of the container on the right
+.audienceImgWide {
+  max-width: 605px;
+
+  @media (min-width: 1025px) {
+    width: calc(100% + 50px);
+  }
 }
 
 /* Get in touch */
 .contact {
-  padding: 60px 0 90px;
+  padding: 0 0 90px; // the section above already ends with a 136px gap
+}
+
+.contactInner {
+  max-width: 1140px + 2 * $gutter;
+}
+
+.contactHeading {
+  margin-bottom: 50px;
 }
