@@ -24,9 +24,9 @@ const FEATURES = [
 ];
 
 const HOW = [
-  { icon: 'Vector1', title: 'Advertiser', text: 'An advertiser is a company that wants to promote its product on the Internet and increase sales.' },
-  { icon: 'Vector2', title: 'Webmaster', text: 'A webmaster is a company or person who can promote the advertiser’s products to their audience and bring clients to him.' },
-  { icon: 'Vector3', title: 'Cooperation', text: 'Cpa Stars gathers webmasters and advertisers together on the platform and helps them find each other.' },
+  { icon: 'Vector1', w: 16, title: 'Advertiser', text: 'An advertiser is a company that wants to promote its product on the Internet and increase sales.' },
+  { icon: 'Vector2', w: 15, title: 'Webmaster', text: 'A webmaster is a company or person who can promote the advertiser’s products to their audience and bring clients to him.' },
+  { icon: 'Vector3', w: 20, title: 'Cooperation', text: 'Cpa Stars gathers webmasters and advertisers together on the platform and helps them find each other.' },
 ];
 
 export default function HomePage() {
@@ -80,7 +80,7 @@ export default function HomePage() {
             {HOW.map((h) => (
               <li key={h.title}>
                 <h3>
-                  <Image src={`/images/2022/01/${h.icon}.svg`} alt="" width={16} height={16} />
+                  <Image src={`/images/2022/01/${h.icon}.svg`} alt="" width={h.w} height={20} />
                   {h.title}
                 </h3>
                 <p>{h.text}</p>

@@ -73,7 +73,7 @@
 
 /* 8 feature tiles */
 .features {
-  padding: 100px 0 94px;
+  padding: 100px 0 91px;
   background: $c-light;
 }
 
@@ -148,15 +148,19 @@
   z-index: 1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-  max-width: 920px;
-  margin: 30px auto 0;
+  max-width: 969px;
+  margin: 55px auto 0;
+
+  li {
+    padding: 6px 15px 25px;
+  }
 
   h3 {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 15px;
+    min-height: 20px;
+    margin-bottom: 24px;
     font-size: 14px;
     font-weight: 600;
     line-height: 16px;
@@ -164,19 +168,27 @@
   }
 
   p {
+    max-width: 255px;
     font-size: 14px;
     line-height: 21px;
   }
 
   @include mobile {
     grid-template-columns: 1fr;
-    gap: 28px;
+
+    li {
+      padding-bottom: 20px;
+    }
+
+    p {
+      max-width: none;
+    }
   }
 }
 
 /* "We provide opportunities for long-term ..." */
 .rotator {
-  padding: 50px 0 60px;
+  padding: 127px 0 114px;
   text-align: center;
   background: url('/images/2022/01/block4.png') no-repeat center / cover;
 
@@ -217,8 +229,27 @@
 .rolesGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 40px;
   justify-items: center;
+  max-width: 1200px; // two 600px cards side by side, as on the old site
+
+  @media (min-width: 1230px) {
+    padding-inline: 0;
+  }
+
+  // On wide screens the cards move 80px apart (old-site offset), less when there is no room.
+  $shift: clamp(0px, (100vw - 1200px) / 2, 80px);
+
+  > :first-child {
+    transform: translateX(calc(-1 * #{$shift}));
+  }
+
+  > :last-child {
+    transform: translateX($shift);
+  }
+
+  @include tablet {
+    gap: 30px;
+  }
 
   @include mobile {
     grid-template-columns: 1fr;
