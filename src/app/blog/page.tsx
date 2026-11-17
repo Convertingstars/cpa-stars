@@ -31,7 +31,6 @@ export default function BlogPage() {
                   width={latest.cardImageWidth}
                   height={latest.cardImageHeight}
                   sizes="(max-width: 767px) 90vw, 540px"
-                  className={s.latestImg}
                 />
                 <p className={s.label}>The latest</p>
                 <h2 className={s.latestTitle}>{latest.title}</h2>
@@ -48,7 +47,7 @@ export default function BlogPage() {
                     alt=""
                     width={post.cardImageWidth}
                     height={post.cardImageHeight}
-                    sizes="(max-width: 767px) 100vw, 192px"
+                    sizes="192px"
                     className={s.cardImg}
                   />
                   <div>
