@@ -8,12 +8,20 @@ $c-violet: #7a52c7;
     min-height: 63px;
     font-size: 16px;
     border-color: #e7e7e7;
+
+    &:focus {
+      border-color: #b9b9b9;
+    }
   }
 
   textarea {
     font-size: 16px;
     padding: 19px 27px;
     border-color: #e7e7e7;
+
+    &:focus {
+      border-color: #b9b9b9;
+    }
   }
 
   // "Country:" looks like a placeholder until a country is chosen
@@ -85,11 +93,6 @@ $c-violet: #7a52c7;
   &[aria-pressed='true'] {
     background: rgba(174, 95, 255, 0.06);
     border-color: $c-violet;
-  }
-
-  &:focus-visible {
-    outline: 2px solid $c-purple;
-    outline-offset: 2px;
   }
 }
 

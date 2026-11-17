@@ -42,8 +42,10 @@
     color: #8b8b8b;
   }
 
+  // same as the old site (Litho theme)
   &:focus {
-    border-color: $c-purple;
+    border: 1px solid #b9b9b9;
+    outline: none;
   }
 
   &[aria-invalid='true'] {
@@ -214,11 +216,6 @@
         border-width: 0 0 2px 2px;
         transform: translateY(-1px) rotate(-45deg);
       }
-    }
-
-    &:focus-visible {
-      outline: 2px solid $c-purple;
-      outline-offset: 2px;
     }
   }
 }

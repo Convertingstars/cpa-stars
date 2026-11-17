@@ -6,6 +6,10 @@
     min-height: 63px;
     font-size: 16px;
     border-color: #e7e7e7;
+
+    &:focus {
+      border-color: #b9b9b9;
+    }
   }
 
   textarea {
@@ -13,6 +17,10 @@
     font-size: 16px;
     padding: 19px 27px;
     border-color: #e7e7e7;
+
+    &:focus {
+      border-color: #b9b9b9;
+    }
   }
 }
 
