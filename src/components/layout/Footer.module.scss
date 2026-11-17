@@ -1,0 +1,108 @@
+@use 'tokens' as *;
+
+.footer {
+  background: $c-footer;
+  color: $c-white;
+  font-size: 14px;
+  line-height: 30px;
+}
+
+.inner {
+  @include container;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 30px;
+  padding-top: 66px;
+  padding-bottom: 37px;
+}
+
+.about {
+  p {
+    margin: 22px 0 25px;
+  }
+
+  img {
+    width: 100px;
+    height: auto;
+  }
+}
+
+.register {
+  display: inline-block;
+  padding: 9px 20px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  border: 1px solid $c-white;
+  border-radius: 15px;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: $c-white;
+    color: $c-footer;
+  }
+}
+
+.title {
+  margin: 0 0 32px;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.col {
+  li + li {
+    margin-top: 20px;
+  }
+
+  a:hover {
+    color: $c-pink;
+  }
+
+  address {
+    font-style: normal;
+
+    p + p {
+      margin-top: 15px;
+    }
+  }
+}
+
+.bottom {
+  @include container;
+
+  p {
+    padding: 26px 0 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: center;
+    font-size: 14px;
+  }
+}
+
+@include tablet {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 40px;
+  }
+}
+
+@include mobile {
+  .inner {
+    padding-top: 40px;
+  }
+
+  .title {
+    margin-bottom: 12px;
+  }
+
+  .col li + li {
+    margin-top: 6px;
+  }
+
+  .office {
+    grid-column: 1 / -1;
+  }
+}

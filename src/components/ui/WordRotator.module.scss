@@ -1,0 +1,26 @@
+.wrap {
+  display: block;
+}
+
+.window {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+}
+
+// all words share one grid cell, so the box keeps the height of one line
+.word {
+  grid-area: 1 / 1;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.in {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.out {
+  transform: translateY(-100%);
+  opacity: 0;
+}

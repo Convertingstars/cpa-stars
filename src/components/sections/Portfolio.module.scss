@@ -1,0 +1,57 @@
+@use 'tokens' as *;
+
+.portfolio {
+  padding: 120px 0 130px;
+
+  @include mobile {
+    padding: 0 0 70px;
+  }
+}
+
+.title {
+  margin-bottom: 60px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.5px;
+  text-align: center;
+
+  @include mobile {
+    margin-bottom: 50px;
+  }
+}
+
+.swiper {
+  // room for the enlarged active slide
+  padding: 60px 0;
+
+  @include mobile {
+    padding: 0;
+  }
+}
+
+.slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.6);
+  transition: transform 0.3s;
+
+  &:global(.swiper-slide-active) {
+    transform: scale(1.18);
+    z-index: 1;
+  }
+
+  @include mobile {
+    transform: none;
+
+    &:global(.swiper-slide-active) {
+      transform: none;
+    }
+  }
+}
+
+.image {
+  width: 100%;
+  height: auto;
+}

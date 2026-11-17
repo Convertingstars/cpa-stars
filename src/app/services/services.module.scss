@@ -1,0 +1,134 @@
+@use 'tokens' as *;
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 18px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.reverse {
+  @include mobile {
+    > :first-child {
+      order: 2;
+    }
+  }
+}
+
+.heading {
+  margin-bottom: 26px;
+}
+
+.narrow {
+  max-width: 400px;
+}
+
+/* We work with financial services */
+.financial {
+  padding: 40px 0 0;
+
+  ul {
+    gap: 20px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  @include mobile {
+    padding: 40px 0 50px;
+  }
+}
+
+.financialImg {
+  width: 100%;
+  max-width: 380px;
+  margin-left: 15px;
+
+  @include mobile {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+.note {
+  margin-top: 26px;
+  max-width: 555px;
+  font-size: 15px;
+  font-style: italic;
+  line-height: 21px;
+  color: #54595f;
+}
+
+/* Tools we use */
+.tools {
+  padding: 110px 0 110px;
+
+  @include mobile {
+    padding: 70px 0 60px;
+  }
+}
+
+.toolsHeading {
+  margin-bottom: 70px;
+
+  h2 {
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  @include mobile {
+    margin-bottom: 50px;
+  }
+}
+
+/* Advantages for advertisers / webmasters */
+.advantages {
+  padding-bottom: 106px;
+
+  > div + div {
+    margin-top: 0;
+  }
+
+  ul {
+    gap: 12px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  @include mobile {
+    padding-bottom: 70px;
+
+    > div + div {
+      margin-top: 60px;
+    }
+  }
+}
+
+.advImg {
+  width: 100%;
+  max-width: 394px;
+  margin-left: -50px;
+
+  @include tablet {
+    margin-left: 0;
+  }
+
+  @include mobile {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+.advImgRight {
+  justify-self: end;
+  margin: 0 15px 0 0;
+
+  @include mobile {
+    justify-self: center;
+    margin: 0 auto;
+  }
+}

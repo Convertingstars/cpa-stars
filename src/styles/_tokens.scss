@@ -1,0 +1,46 @@
+// Design tokens, taken from the old site (Litho theme + Elementor kit).
+// Import in CSS modules with: @use '@/styles/tokens' as *;
+
+$c-dark: #26272b; // dark sections, header
+$c-footer: #1f232c;
+$c-text: #232323;
+$c-muted: #9fa2a7; // small uppercase labels ("GLOBAL NETWORK")
+$c-gray: #828282;
+$c-light: #f9f9f9; // light sections
+$c-border: #dfdfdf;
+$c-purple: #ad5fff; // accent: arrows, rotating word, links
+$c-pink: #f7acdb;
+$c-peach: #eabc85;
+$c-bubble-pink: #fdc6ef;
+$c-bubble-lilac: #c9a7ec;
+$c-white: #fff;
+
+// Card gradients (feature tiles, character backgrounds)
+$grad-pink: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fcc6ec 100%);
+$grad-peach: linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #fbd5a6 100%);
+
+$container: 1170px;
+$gutter: 15px;
+
+// Breakpoints (same as Elementor: tablet ≤ 1024, mobile ≤ 767)
+$bp-tablet: 1024px;
+$bp-mobile: 767px;
+
+@mixin tablet {
+  @media (max-width: $bp-tablet) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: $bp-mobile) {
+    @content;
+  }
+}
+
+@mixin container {
+  width: 100%;
+  max-width: $container; // 1170 incl. padding = 1140 content, like the old site
+  margin-inline: auto;
+  padding-inline: $gutter;
+}

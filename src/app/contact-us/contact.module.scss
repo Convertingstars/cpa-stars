@@ -1,0 +1,105 @@
+@use 'tokens' as *;
+
+.heading {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}
+
+.request {
+  padding: 68px 0 60px;
+
+  .heading {
+    margin-bottom: 46px;
+  }
+}
+
+.direct {
+  padding: 60px 0 170px;
+  background: $c-light;
+
+  @include mobile {
+    padding: 50px 0 70px;
+  }
+}
+
+.directGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px 28px;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 25px;
+  padding-inline: 15px;
+
+  @include mobile {
+    padding-inline: 0;
+  }
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  color: $c-white;
+  background: $c-purple;
+  border-radius: 15px;
+  font-style: normal;
+}
+
+.mail {
+  gap: 25px;
+  padding: 10px 38px;
+  font-size: 30px;
+  line-height: 1.6;
+  transition: background 0.2s;
+
+  &:hover {
+    background: #9a45f2;
+  }
+
+  @include mobile {
+    gap: 15px;
+    padding: 10px 20px;
+    font-size: 20px;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+
+  @include mobile {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.address {
+  justify-content: center;
+  margin-top: 17px;
+  padding: 7px 20px;
+  font-size: 20px;
+  line-height: 1.5;
+  text-align: center;
+
+  @include mobile {
+    margin-top: 0;
+    font-size: 17px;
+  }
+}

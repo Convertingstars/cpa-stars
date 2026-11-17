@@ -1,0 +1,64 @@
+@use 'tokens' as *;
+
+.form {
+  // slightly larger fields than the shared default, like the old contact page
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']) {
+    min-height: 63px;
+    font-size: 16px;
+    border-color: #e7e7e7;
+  }
+
+  textarea {
+    min-height: 300px;
+    font-size: 16px;
+    padding: 19px 27px;
+    border-color: #e7e7e7;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 28px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+
+  // consent is the last item of the left column: keep space before the message on mobile
+  @include mobile {
+    > div:last-child {
+      margin-bottom: 22px;
+    }
+  }
+}
+
+// the message field fills the column, the button sits under it
+.messageCol > div:first-of-type {
+  flex: 1;
+  height: auto;
+}
+
+.form .submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 5px;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: none;
+  background: #1d232e;
+  border-radius: 15px;
+
+  &:hover {
+    background: $c-purple;
+  }
+
+  @include mobile {
+    margin-top: 20px;
+  }
+}

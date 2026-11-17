@@ -1,0 +1,168 @@
+@use 'tokens' as *;
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 813px;
+  padding: 95px 0 40px; // space for the transparent header
+  display: flex;
+  align-items: center;
+  color: $c-white;
+  background-color: $c-dark;
+  // soft pink glow behind the character (was a 830 KB PNG overlay on the old site)
+  background-image: radial-gradient(42% 55% at 72% 50%, rgba(255, 110, 190, 0.22), rgba(255, 110, 190, 0) 70%),
+    radial-gradient(60% 70% at 85% 40%, rgba(173, 95, 255, 0.12), rgba(173, 95, 255, 0) 70%);
+}
+
+.noImage {
+  min-height: 0;
+  padding: 170px 0 90px;
+}
+
+.inner {
+  @include container;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 30px;
+
+  .noImage & {
+    grid-template-columns: 1fr;
+  }
+}
+
+.center .text {
+  text-align: center;
+}
+
+.title {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: $c-white;
+
+  // each line of the title is a <span>
+  > span {
+    display: block;
+  }
+}
+
+.xl {
+  font-size: 110px;
+  line-height: 90px;
+}
+
+.xxl {
+  font-size: 170px;
+  line-height: 1;
+}
+
+.lg {
+  font-size: 80px;
+  line-height: 80px;
+  font-weight: 600;
+}
+
+.lead {
+  margin-top: 30px;
+  font-size: 24px;
+  line-height: 1.3;
+
+  &.dash {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    &::before {
+      content: '';
+      flex-shrink: 0;
+      width: 46px;
+      height: 10px;
+      border-radius: 10px;
+      background: $c-pink;
+    }
+  }
+
+  &.italic {
+    margin-top: 40px;
+    font-size: 48px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.1;
+  }
+}
+
+.media {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+
+  img {
+    width: 100%;
+    max-width: 560px;
+    height: auto;
+  }
+}
+
+@include tablet {
+  .hero {
+    min-height: 0;
+    padding: 120px 0 60px;
+  }
+
+  .xl {
+    font-size: 72px;
+    line-height: 66px;
+  }
+
+  .xxl {
+    font-size: 110px;
+  }
+
+  .lg {
+    font-size: 56px;
+    line-height: 60px;
+  }
+
+  .lead.italic {
+    font-size: 34px;
+  }
+}
+
+@include mobile {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .xl {
+    font-size: 52px;
+    line-height: 50px;
+  }
+
+  .xxl {
+    font-size: 80px;
+  }
+
+  .lg {
+    font-size: 40px;
+    line-height: 44px;
+  }
+
+  .lead {
+    font-size: 18px;
+
+    &.italic {
+      font-size: 28px;
+    }
+  }
+
+  .media {
+    justify-content: center;
+
+    img {
+      max-width: 340px;
+    }
+  }
+}

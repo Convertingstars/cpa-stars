@@ -1,0 +1,29 @@
+@use 'tokens' as *;
+
+.list {
+  display: grid;
+  gap: 18px;
+
+  li {
+    display: grid;
+    grid-template-columns: 13px 1fr;
+    gap: 10px;
+    align-items: start;
+  }
+}
+
+.md {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.sm {
+  font-size: 14px;
+  line-height: 22px;
+  gap: 14px;
+}
+
+.arrow {
+  margin-top: 6px;
+  color: $c-purple;
+}

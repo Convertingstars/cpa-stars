@@ -1,0 +1,191 @@
+@use 'tokens' as *;
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 60px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.reverse {
+  @include mobile {
+    > :first-child {
+      order: 2;
+    }
+  }
+}
+
+.body {
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* Global network */
+.about {
+  padding: 80px 0;
+}
+
+.aboutImg {
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+
+  @include mobile {
+    justify-self: center;
+  }
+}
+
+/* 8 feature tiles */
+.features {
+  padding: 100px 0 94px;
+  background: $c-light;
+}
+
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 50px 30px;
+  text-align: center;
+
+  img {
+    width: 100%;
+    max-width: 255px;
+    margin: 0 auto 18px;
+  }
+
+  h3 {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.5px;
+  }
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include mobile {
+    gap: 30px 16px;
+  }
+}
+
+/* How does it work */
+.how {
+  position: relative;
+  overflow: hidden;
+  padding: 105px 0 260px;
+  color: $c-white;
+  background: $c-dark url('/images/2025/02/Group-80304-scaled.webp') no-repeat center bottom / 100% auto;
+
+  @include mobile {
+    padding: 70px 0 160px;
+    background-size: 180% auto;
+  }
+}
+
+.howGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+  max-width: 920px;
+  margin: 30px auto 0;
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 16px;
+    letter-spacing: -0.5px;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+/* "We provide opportunities for long-term ..." */
+.rotator {
+  padding: 50px 0 60px;
+  text-align: center;
+  background: url('/images/2022/01/block4.png') no-repeat center / cover;
+
+  h2 {
+    font-weight: 400;
+  }
+}
+
+.rotatorLead {
+  display: block;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+}
+
+.rotatorWord {
+  display: block;
+  font-size: 96px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+
+  @include tablet {
+    font-size: 72px;
+  }
+
+  @include mobile {
+    font-size: 48px;
+  }
+}
+
+/* Flip cards */
+.roles {
+  padding: 70px 0 87px;
+  background: $c-dark;
+}
+
+.rolesGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  justify-items: center;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* For webmasters / partners */
+.audience {
+  padding: 60px 0 40px;
+
+  > div + div {
+    margin-top: 40px;
+  }
+}
+
+.audienceImg {
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+}
+
+/* Get in touch */
+.contact {
+  padding: 60px 0 90px;
+}

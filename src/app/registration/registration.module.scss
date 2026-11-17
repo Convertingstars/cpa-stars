@@ -1,0 +1,42 @@
+@use 'tokens' as *;
+
+// the old title ran over the image column instead of wrapping "Register Your"
+.nowrap {
+  @media (min-width: #{$bp-tablet + 1}) {
+    white-space: nowrap;
+    contain: inline-size; // overflow visually without widening the text column (image keeps its size)
+  }
+}
+
+.arrow {
+  display: block;
+  margin-top: 20px;
+  margin-left: -3px; // the line sits in the middle of the 8px wide svg
+
+  @include mobile {
+    height: 100px;
+    width: auto;
+  }
+}
+
+.register {
+  padding: 90px 0 100px;
+
+  @include mobile {
+    padding: 60px 0 70px;
+  }
+}
+
+.heading {
+  margin-bottom: 20px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-align: center;
+  color: $c-text;
+
+  @include mobile {
+    font-size: 24px;
+  }
+}

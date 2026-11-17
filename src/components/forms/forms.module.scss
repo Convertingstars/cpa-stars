@@ -1,0 +1,245 @@
+@use 'tokens' as *;
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 22px;
+}
+
+.grow {
+  height: 100%;
+}
+
+.input {
+  width: 100%;
+  padding: 10px 20px;
+  min-height: 52px;
+  font-size: 14px;
+  line-height: 30px;
+  color: $c-text;
+  background: $c-white;
+  border: 1px solid $c-border;
+  border-radius: 15px;
+  outline: none;
+  transition: border-color 0.2s;
+
+  &::placeholder {
+    color: #8b8b8b;
+  }
+
+  &:focus {
+    border-color: $c-purple;
+  }
+
+  &[aria-invalid='true'] {
+    border-color: #e5484d;
+  }
+}
+
+.textarea {
+  min-height: 200px;
+  height: 100%;
+  resize: vertical;
+}
+
+.select {
+  appearance: none;
+  background: $c-white
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23828282'/%3E%3C/svg%3E")
+    no-repeat right 20px center;
+}
+
+// intl-tel-input wraps the input: make it full width and keep our look
+.phone :global(.iti) {
+  width: 100%;
+}
+
+.error {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #e5484d;
+}
+
+.consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 10px;
+  align-items: start;
+  font-size: 13px;
+  line-height: 22px;
+  color: $c-text;
+
+  input {
+    margin-top: 4px;
+    width: 14px;
+    height: 14px;
+    accent-color: $c-purple;
+  }
+
+  a {
+    text-decoration: underline;
+    color: $c-gray;
+  }
+
+  .error {
+    grid-column: 2;
+    margin-top: 0;
+  }
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: $c-white;
+  background: $c-dark;
+  border: 0;
+  border-radius: 14px;
+  transition: background 0.2s, opacity 0.2s;
+
+  &:hover {
+    background: $c-purple;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+}
+
+.status {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e5484d;
+
+  &:empty {
+    display: none;
+  }
+
+  &.ok {
+    color: #2e9d5b;
+  }
+}
+
+/* registration option groups */
+.group {
+  margin: 0 0 22px;
+  padding: 20px 25px;
+  border: 1px solid $c-border;
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px 20px;
+
+  &[aria-invalid='true'] {
+    border-color: #e5484d;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+.groupLabel {
+  float: left; // lets the legend sit inside the grid
+  padding: 0;
+  font-size: 15px;
+  color: #6f6f6f;
+}
+
+.options {
+  display: grid;
+  gap: 10px;
+}
+
+.twoCols {
+  grid-template-columns: auto auto;
+  column-gap: 30px;
+
+  @include mobile {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  color: #6f6f6f;
+  cursor: pointer;
+
+  input {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    flex-shrink: 0;
+    border: 1px solid #8b8b8b;
+    border-radius: 3px;
+    display: grid;
+    place-content: center;
+
+    &:checked {
+      border-color: $c-purple;
+      background: $c-purple;
+
+      &::after {
+        content: '';
+        width: 8px;
+        height: 5px;
+        border: solid $c-white;
+        border-width: 0 0 2px 2px;
+        transform: translateY(-1px) rotate(-45deg);
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $c-purple;
+      outline-offset: 2px;
+    }
+  }
+}
+
+/* submit button + consent side by side (contact forms) */
+.footerRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-top: 20px;
+
+  .submit {
+    flex-shrink: 0;
+  }
+
+  .consent {
+    max-width: 480px;
+  }
+
+  @include mobile {
+    flex-direction: column-reverse;
+    gap: 20px;
+  }
+}

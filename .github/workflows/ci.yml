@@ -1,0 +1,26 @@
+# Runs on every push and pull request: the same checks Vercel needs to deploy.
+# If this fails, the site would not build on Vercel either.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4 # version is taken from "packageManager" in package.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
+      - name: Type check
+        run: pnpm typecheck
+      # No mail secrets here on purpose: the build must not depend on them.
+      - name: Build
+        run: pnpm build

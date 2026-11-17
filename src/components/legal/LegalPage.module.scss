@@ -1,0 +1,82 @@
+@use 'tokens' as *;
+
+.band {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 450px;
+  padding: 100px $gutter; // symmetric so the title is centred like on the old site (header sits on top)
+  background: $c-dark;
+  text-align: center;
+}
+
+.title {
+  font-size: 55px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: $c-white;
+}
+
+.body {
+  padding-top: 140px;
+  padding-bottom: 140px;
+  font-size: 14px;
+  line-height: 24px;
+  color: #6f6f6f;
+
+  p,
+  ul {
+    margin-bottom: 24px;
+  }
+
+  h2 {
+    margin: 48px 0 24px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: #555;
+  }
+
+  strong {
+    font-weight: 600;
+    color: #555;
+  }
+
+  ul {
+    padding-left: 20px;
+    list-style: disc;
+  }
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@include tablet {
+  .band {
+    min-height: 320px;
+  }
+
+  .body {
+    padding-top: 80px;
+    padding-bottom: 90px;
+  }
+}
+
+@include mobile {
+  .band {
+    min-height: 260px;
+    padding-top: 110px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+
+  .body {
+    padding-top: 50px;
+    padding-bottom: 70px;
+  }
+}

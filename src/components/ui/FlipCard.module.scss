@@ -1,0 +1,105 @@
+@use 'tokens' as *;
+
+.card {
+  perspective: 1600px;
+  outline: none;
+  width: 100%;
+  max-width: 600px;
+}
+
+.inner {
+  position: relative;
+  aspect-ratio: 600 / 540;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.front,
+.back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+.front {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+
+.back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 60px 40px;
+  border-radius: 10px;
+  background-color: #eabc85;
+  background-size: cover;
+  background-position: center top;
+  text-align: center;
+  color: $c-white;
+
+  p {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 30px;
+  }
+}
+
+.title {
+  margin-bottom: 10px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+}
+
+.action {
+  margin-top: 10px;
+
+  button,
+  a {
+    padding: 12px 24px;
+    font-size: 20px;
+    line-height: 20px;
+    color: $c-white;
+    background: none;
+    border: 0;
+    text-decoration: underline;
+  }
+}
+
+@media (hover: hover) {
+  .card:hover .inner,
+  .card:focus-within .inner {
+    transform: rotateY(180deg);
+  }
+}
+
+// touch screens: no flipping, show the back side under the image
+@media (hover: none) {
+  .inner {
+    aspect-ratio: auto;
+  }
+
+  .front,
+  .back {
+    position: relative;
+    backface-visibility: visible;
+  }
+
+  .back {
+    transform: none;
+    margin-top: 10px;
+    padding: 80px 24px 30px;
+  }
+}

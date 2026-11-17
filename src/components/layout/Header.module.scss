@@ -1,0 +1,150 @@
+@use 'tokens' as *;
+
+// Transparent header on top of the page hero (all heroes are dark or purple).
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  min-height: 95px;
+}
+
+.logo {
+  flex-shrink: 0;
+
+  img {
+    width: 95px;
+    height: auto;
+  }
+}
+
+.nav {
+  flex: 1;
+
+  ul {
+    display: flex;
+    justify-content: center;
+  }
+
+  a {
+    display: block;
+    padding: 13px 20px;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(255, 255, 255, 0.8);
+    transition: color 0.2s;
+
+    &:hover,
+    &.active {
+      color: $c-white;
+    }
+  }
+}
+
+.join {
+  flex-shrink: 0;
+  min-width: 162px;
+  padding: 12px 40px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #000;
+  background: $c-white;
+  border: 1px solid $c-white;
+  border-radius: 15px;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: transparent;
+    color: $c-white;
+  }
+}
+
+.burger {
+  display: none;
+}
+
+@include tablet {
+  .inner {
+    min-height: 80px;
+    gap: 16px;
+  }
+
+  .join {
+    margin-left: auto;
+    min-width: 0;
+    padding: 9px 26px;
+  }
+
+  .burger {
+    display: grid;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    place-content: center;
+    background: none;
+    border: 0;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: $c-white;
+      transition: transform 0.25s, opacity 0.25s;
+    }
+  }
+
+  .burgerOpen span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .burgerOpen span:nth-child(2) {
+    opacity: 0;
+  }
+  .burgerOpen span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex: none;
+    background: $c-dark;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+
+    &.open {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+    }
+
+    ul {
+      flex-direction: column;
+      padding: 10px 0 20px;
+    }
+
+    a {
+      padding: 12px 20px;
+    }
+  }
+}
+
+@include mobile {
+  .logo img {
+    width: 78px;
+  }
+
+  .join {
+    padding: 8px 20px;
+    font-size: 15px;
+  }
+}

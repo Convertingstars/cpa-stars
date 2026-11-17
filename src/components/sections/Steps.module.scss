@@ -1,0 +1,70 @@
+@use 'tokens' as *;
+
+.steps {
+  position: relative;
+  overflow: hidden;
+  padding: 98px 0 150px;
+  color: $c-white;
+  background: $c-dark;
+
+  @include mobile {
+    padding: 70px 0 60px;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px 80px;
+  max-width: 1140px;
+  margin: 85px auto 0;
+  padding-left: 15px;
+
+  li {
+    display: grid;
+    grid-template-columns: 45px 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+
+  p {
+    max-width: 470px;
+    font-size: 14px;
+    line-height: 26px;
+    color: rgba(255, 255, 255, 0.62);
+  }
+
+  @include tablet {
+    gap: 50px 40px;
+    padding-left: 0;
+  }
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 40px;
+    text-align: center;
+
+    li {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    p {
+      max-width: none;
+    }
+  }
+}
+
+.num {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: $c-white;
+}
