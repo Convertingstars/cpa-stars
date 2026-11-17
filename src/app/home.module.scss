@@ -27,12 +27,43 @@
 
 /* Global network */
 .about {
-  padding: 80px 0;
+  padding: 45px 0 59px;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+.aboutText {
+  padding-top: 99px;
+
+  @include tablet {
+    padding-top: 40px;
+  }
+
+  @include mobile {
+    padding-top: 0;
+  }
+}
+
+.aboutHeading {
+  margin-bottom: 27px;
+
+  > p:first-child {
+    margin-bottom: 31px;
+  }
 }
 
 .aboutImg {
   width: 100%;
-  max-width: 480px;
+  max-width: 527px;
   justify-self: end;
 
   @include mobile {
@@ -49,7 +80,7 @@
 .featureGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 50px 30px;
+  gap: 57px 0;
   text-align: center;
 
   img {

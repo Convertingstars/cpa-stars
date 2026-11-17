@@ -45,15 +45,20 @@ export default function HomePage() {
       />
 
       <section className={s.about}>
-        <div className={`container ${s.split}`}>
-          <div>
-            <SectionHeading eyebrow="Global network" title="Cpa Stars is a fast-growing affiliate network for effective marketing." />
+        <div className={`container ${s.aboutGrid}`}>
+          <div className={s.aboutText}>
+            <SectionHeading
+              eyebrow="Global network"
+              title="Cpa Stars is a fast-growing affiliate network for effective marketing."
+              className={s.aboutHeading}
+            />
             <p className={s.body}>
-              Our unique platform brings together professionals with many years of experience in affiliate marketing. We provide the best
-              working and favourable conditions for both webmasters and advertisers.
+              Our unique platform brings together professionals with many years of experience in affiliate marketing.
+              <br />
+              We provide the best working and favourable conditions for both webmasters and advertisers.
             </p>
           </div>
-          <Image src="/images/2025/02/Group-80302.webp" alt="" width={1261} height={1179} sizes="(max-width: 767px) 90vw, 500px" className={s.aboutImg} />
+          <Image src="/images/2025/02/Group-80302.webp" alt="" width={1261} height={1179} sizes="(max-width: 767px) 90vw, 527px" className={s.aboutImg} />
         </div>
       </section>
 
