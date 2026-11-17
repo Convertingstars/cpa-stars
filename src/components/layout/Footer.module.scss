@@ -10,15 +10,14 @@
 .inner {
   @include container;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 30px;
+  grid-template-columns: repeat(4, 1fr); // four 292.5px columns, no gap (old site)
   padding-top: 66px;
   padding-bottom: 37px;
 }
 
 .about {
   p {
-    margin: 22px 0 25px;
+    margin: 28px 0 25px;
   }
 
   img {
@@ -44,7 +43,7 @@
 }
 
 .title {
-  margin: 0 0 32px;
+  margin: 0 0 33px;
   font-family: var(--font-montserrat), sans-serif;
   font-size: 18px;
   font-weight: 600;
@@ -75,13 +74,18 @@
   @include container;
 
   p {
-    padding: 26px 0 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 31px 0 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.19);
     text-align: center;
     font-size: 13px;
     font-weight: 400;
     line-height: 22px;
     color: $c-white;
+
+    // the line is 30px shorter on each side than the content, like the old site
+    @media (min-width: $bp-mobile + 1) {
+      margin-inline: 2 * $gutter;
+    }
   }
 }
 
@@ -91,30 +95,40 @@
   .inner {
     grid-template-columns: 1fr 1fr;
     gap: 40px 20px;
-    padding-top: 40px;
-    padding-bottom: 20px;
+    padding-top: 35px;
+    padding-bottom: 10px;
+  }
+
+  // logo and menu column are 5px further in on the old site
+  .about,
+  .col:nth-child(2) {
+    padding-left: 5px;
   }
 
   .about {
     grid-column: 1 / -1;
     display: grid;
     grid-template-columns: auto 1fr;
-    align-items: center;
-    column-gap: 26px;
+    align-items: start;
+    column-gap: 25px;
 
     p {
-      margin: 0;
+      margin: 15px 0 0;
     }
   }
 
   .register {
     grid-column: 1 / -1;
     justify-self: start;
-    margin-top: 28px;
+    margin-top: 15px;
   }
 
   .title {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+  }
+
+  .bottom p {
+    padding: 25px 0 23px;
   }
 
   .col li + li {
