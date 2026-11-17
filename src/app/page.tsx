@@ -4,7 +4,6 @@ import ContactForm from '@/components/forms/ContactForm';
 import { PopupButton } from '@/components/popup/PopupProvider';
 import Hero from '@/components/sections/Hero';
 import ArrowList from '@/components/ui/ArrowList';
-import Bubbles from '@/components/ui/Bubbles';
 import FlipCard from '@/components/ui/FlipCard';
 import SectionHeading from '@/components/ui/SectionHeading';
 import WordRotator from '@/components/ui/WordRotator';
@@ -70,7 +69,6 @@ export default function HomePage() {
       </section>
 
       <section className={s.how}>
-        <Bubbles preset="dark" />
         <div className="container">
           <SectionHeading eyebrow="Affiliate platform" title="How does it work?" tone="dark" align="center" />
           <ul className={s.howGrid}>
