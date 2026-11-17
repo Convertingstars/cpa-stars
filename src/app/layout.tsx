@@ -4,6 +4,7 @@ import { Montserrat, Poppins } from 'next/font/google';
 import Footer from '@/components/layout/Footer';
 import Header from '@/components/layout/Header';
 import { PopupProvider } from '@/components/popup/PopupProvider';
+import Preloader from '@/components/preloader/Preloader';
 import { SITE_URL } from '@/lib/seo';
 import './globals.scss';
 
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang="en" className={`${poppins.variable} ${montserrat.variable}`}>
       <body>
+        <Preloader />
         <PopupProvider>
           <Header />
           <main id="main">{children}</main>

@@ -1,0 +1,21 @@
+@use 'tokens' as *;
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: $c-dark url('/images/preloader.gif') no-repeat 50% / 64px 64px;
+  transition: opacity 0.6s ease;
+}
+
+.hiding {
+  opacity: 0;
+  pointer-events: none;
+}
+
+// without JS the loader would never go away
+@media (scripting: none) {
+  .preloader {
+    display: none;
+  }
+}
