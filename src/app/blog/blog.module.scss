@@ -15,14 +15,8 @@
   display: block;
   color: $c-text;
 
-  img {
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  &:hover img,
-  &:focus-visible img {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(173, 95, 255, 0.25);
+  h2 {
+    transition: color 0.3s ease;
   }
 
   &:hover h2 {
