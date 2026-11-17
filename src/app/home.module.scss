@@ -75,12 +75,36 @@
 }
 
 /* How does it work */
+// Bubbles on the section edges (booble-01 / booble-02 on the old site), half outside.
+// `left` is counted from the start of the container content.
+@mixin edge-bubble($size, $color, $left) {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  left: calc(max(#{$gutter}, (100% - #{$container}) / 2) + #{$left});
+  width: $size;
+  height: $size;
+  border-radius: 50%;
+  background: $color;
+  pointer-events: none;
+}
+
 .how {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip; // the bubbles below stick out vertically
   padding: 105px 0 260px;
   color: $c-white;
   background: $c-dark url('/images/2025/02/Group-80304-scaled.webp') no-repeat center bottom / 100% auto;
+
+  &::before {
+    @include edge-bubble(37px, #c9a9ea, 249px);
+    top: -18.5px;
+  }
+
+  &::after {
+    @include edge-bubble(28px, #ffc3e9, 265px);
+    bottom: -14px;
+  }
 
   @include mobile {
     padding: 70px 0 160px;
