@@ -140,13 +140,50 @@
   }
 }
 
+// Mobile, like the old site: solid header bar above the hero, no Join button,
+// thick burger icon in a dark square.
 @include mobile {
+  .header {
+    position: relative;
+    background: #2d292f;
+  }
+
+  .inner {
+    min-height: 0;
+    padding-block: 10px;
+  }
+
   .logo img {
-    width: 78px;
+    width: 95px;
+
+    @media (max-width: 480px) {
+      width: 90px;
+    }
   }
 
   .join {
-    padding: 8px 20px;
-    font-size: 15px;
+    display: none;
+  }
+
+  .burger {
+    margin-left: auto;
+    width: 52px;
+    height: 51px;
+    gap: 4.5px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.015);
+
+    span {
+      width: 32px;
+      height: 4px;
+      border-radius: 2px;
+    }
+  }
+
+  .burgerOpen span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+  .burgerOpen span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
   }
 }

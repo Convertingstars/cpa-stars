@@ -131,13 +131,19 @@
 }
 
 @include mobile {
+  // the header is no longer on top of the hero on mobile (solid bar above it)
+  .hero:not(.noImage) {
+    min-height: 613px;
+    padding: 0 0 10px;
+  }
+
   .inner {
     grid-template-columns: 1fr;
-    gap: 40px;
+    gap: 10px;
   }
 
   .xl {
-    font-size: 52px;
+    font-size: 50px;
     line-height: 50px;
   }
 
@@ -151,7 +157,16 @@
   }
 
   .lead {
-    font-size: 18px;
+    margin-top: 10px;
+    font-size: 16px;
+
+    &.dash {
+      gap: 10px;
+
+      &::before {
+        width: 40px;
+      }
+    }
 
     &.italic {
       font-size: 28px;
@@ -160,5 +175,10 @@
 
   .media {
     justify-content: center;
+    padding: 0 10px;
+
+    img {
+      max-width: none;
+    }
   }
 }
