@@ -85,16 +85,32 @@
   }
 }
 
-@include tablet {
-  .inner {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 40px;
-  }
-}
-
+// Mobile, like the old site: logo + text in one row with the button below,
+// Menu and Legal side by side, Office centered under them.
 @include mobile {
   .inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px 20px;
     padding-top: 40px;
+    padding-bottom: 20px;
+  }
+
+  .about {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 26px;
+
+    p {
+      margin: 0;
+    }
+  }
+
+  .register {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 28px;
   }
 
   .title {
@@ -102,10 +118,11 @@
   }
 
   .col li + li {
-    margin-top: 6px;
+    margin-top: 5px;
   }
 
   .office {
     grid-column: 1 / -1;
+    text-align: center;
   }
 }
