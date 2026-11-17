@@ -75,7 +75,7 @@
 
 @include tablet {
   .posts {
-    padding: 100px 0;
+    padding: 70px 0;
   }
 
   .grid {
@@ -89,10 +89,6 @@
 }
 
 @include mobile {
-  .posts {
-    padding: 70px 0;
-  }
-
   .latestTitle {
     font-size: 22px;
   }
