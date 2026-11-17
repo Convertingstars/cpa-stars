@@ -46,7 +46,7 @@ export default function Hero({
               alt={image.alt ?? ''}
               width={image.width}
               height={image.height}
-              sizes="(max-width: 767px) 90vw, 560px"
+              sizes="(max-width: 767px) 90vw, 585px"
               loading="eager"
               fetchPriority="high"
             />

@@ -9,14 +9,16 @@
 
 .inner {
   @include container;
+  max-width: 1140px + 2 * $gutter; // the old header was narrower than the page container
   display: flex;
   align-items: center;
-  gap: 30px;
   min-height: 95px;
 }
 
+// the menu starts right after a 240px logo column, like on the old site
 .logo {
-  flex-shrink: 0;
+  flex: 0 1 240px; // shrinks on narrow desktops so the menu still fits
+  min-width: 95px;
 
   img {
     width: 95px;
@@ -25,16 +27,16 @@
 }
 
 .nav {
-  flex: 1;
+  flex: 1 0 auto; // the logo column gives way first
 
   ul {
     display: flex;
-    justify-content: center;
   }
 
   a {
     display: block;
-    padding: 13px 20px;
+    padding: 13px 23.5px;
+    white-space: nowrap;
     font-size: 16px;
     line-height: 24px;
     color: rgba(255, 255, 255, 0.8);
