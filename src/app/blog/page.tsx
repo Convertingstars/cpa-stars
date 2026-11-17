@@ -48,7 +48,7 @@ export default function BlogPage() {
                     alt=""
                     width={post.cardImageWidth}
                     height={post.cardImageHeight}
-                    sizes="192px"
+                    sizes="(max-width: 767px) 100vw, 192px"
                     className={s.cardImg}
                   />
                   <div>
