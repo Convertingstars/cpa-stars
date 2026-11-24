@@ -5,6 +5,7 @@ import { PopupButton } from '@/components/popup/PopupProvider';
 import Hero from '@/components/sections/Hero';
 import ArrowList from '@/components/ui/ArrowList';
 import FlipCard from '@/components/ui/FlipCard';
+import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import WordRotator from '@/components/ui/WordRotator';
 import { pageMetadata } from '@/lib/seo';
@@ -46,7 +47,7 @@ export default function HomePage() {
 
       <section className={s.about}>
         <div className={`container ${s.aboutGrid}`}>
-          <div className={s.aboutText}>
+          <Reveal animation="fadeInLeft" className={s.aboutText}>
             <SectionHeading
               eyebrow="Global network"
               title="Cpa Stars is a fast-growing affiliate network for effective marketing."
@@ -57,17 +58,22 @@ export default function HomePage() {
               <br />
               We provide the best working and favourable conditions for both webmasters and advertisers.
             </p>
-          </div>
-          <Image src="/images/2025/02/Group-80302.webp" alt="" width={1261} height={1179} sizes="(max-width: 767px) 90vw, 527px" className={s.aboutImg} />
+          </Reveal>
+          <Reveal animation="fadeInRight" className={s.aboutMedia}>
+            <Image src="/images/2025/02/Group-80302.webp" alt="" width={1261} height={1179} sizes="(max-width: 767px) 90vw, 527px" className={s.aboutImg} />
+          </Reveal>
         </div>
       </section>
 
       <section className={s.features} aria-label="Why CPA Stars">
         <ul className={`container ${s.featureGrid}`}>
-          {FEATURES.map((f) => (
+          {FEATURES.map((f, i) => (
             <li key={f.title}>
-              <Image src={`/images/features/${f.img}.png`} alt="" width={510} height={416} sizes="255px" />
-              <h3>{f.title}</h3>
+              {/* old site: in each row of 4 the left two slide in from the left, the right two from the right */}
+              <Reveal animation={i % 4 < 2 ? 'fadeInLeft' : 'fadeInRight'}>
+                <Image src={`/images/features/${f.img}.png`} alt="" width={510} height={416} sizes="255px" />
+                <h3>{f.title}</h3>
+              </Reveal>
             </li>
           ))}
         </ul>
@@ -75,15 +81,19 @@ export default function HomePage() {
 
       <section className={s.how}>
         <div className="container">
-          <SectionHeading eyebrow="Affiliate platform" title="How does it work?" tone="dark" align="center" className={s.howHeading} />
+          <Reveal animation="fadeIn">
+            <SectionHeading eyebrow="Affiliate platform" title="How does it work?" tone="dark" align="center" className={s.howHeading} />
+          </Reveal>
           <ul className={s.howGrid}>
             {HOW.map((h) => (
               <li key={h.title}>
-                <h3>
-                  <Image src={`/images/2022/01/${h.icon}.svg`} alt="" width={h.w} height={20} />
-                  {h.title}
-                </h3>
-                <p>{h.text}</p>
+                <Reveal animation="fadeInUp">
+                  <h3>
+                    <Image src={`/images/2022/01/${h.icon}.svg`} alt="" width={h.w} height={20} />
+                    {h.title}
+                  </h3>
+                  <p>{h.text}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -105,7 +115,8 @@ export default function HomePage() {
         <div className={`container ${s.rolesGrid}`}>
           <FlipCard
             front={{ src: '/images/2025/02/Group-80307-scaled.webp', width: 2560, height: 2158 }}
-            backImage="/images/2022/01/ADWERTISER-back.png"
+            color="#EABC85"
+            avatar="/images/avatars/advertiser.png"
             title="You are an advertiser"
             text="We have created an affiliate program that we successfully manage and develop for you. With our platform, you can generate additional sales. We are constantly introducing new technologies to conduct effective advertising campaigns and offer advertisers flexible terms of cooperation. You pay money only for the result."
           >
@@ -113,7 +124,8 @@ export default function HomePage() {
           </FlipCard>
           <FlipCard
             front={{ src: '/images/2025/02/Group-80308-scaled.webp', width: 2560, height: 2158 }}
-            backImage="/images/2022/01/wordpress-back.png"
+            color="#F7ACDB"
+            avatar="/images/avatars/webmaster.png"
             title="You are a webmaster"
             text="Regardless of what kind of business you are developing - we can offer an affiliate program that will allow you to realize your goals. Joining our partner network gives you access to a whole ecosystem of sharing experiences globally, wherever you are. Earn more on our platform."
           >
@@ -124,8 +136,10 @@ export default function HomePage() {
 
       <section className={s.audience}>
         <div className={`container ${s.audienceRow}`}>
-          <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 100vw, 555px" className={s.audienceImg} />
-          <div>
+          <Reveal animation="fadeInLeft" className={s.audienceMedia}>
+            <Image src="/images/2025/02/Group-80309-2.webp" alt="" width={1475} height={2004} sizes="(max-width: 767px) 100vw, 555px" className={s.audienceImg} />
+          </Reveal>
+          <Reveal animation="fadeInRight">
             <SectionHeading title="For Webmasters" className={s.audienceHeading} />
             <ArrowList
               items={[
@@ -137,10 +151,10 @@ export default function HomePage() {
                 'Individual selection of traffic types',
               ]}
             />
-          </div>
+          </Reveal>
         </div>
         <div className={`container ${s.audienceRow}`}>
-          <div>
+          <Reveal animation="fadeInLeft">
             <SectionHeading title="For Partners" className={s.audienceHeading} />
             <ArrowList
               items={[
@@ -152,8 +166,10 @@ export default function HomePage() {
                 'Exclusive offers and products',
               ]}
             />
-          </div>
-          <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 100vw, 605px" className={`${s.audienceImg} ${s.audienceImgWide}`} />
+          </Reveal>
+          <Reveal animation="fadeInRight" className={s.audienceMedia}>
+            <Image src="/images/2025/02/Group-80310.webp" alt="" width={1475} height={2012} sizes="(max-width: 767px) 100vw, 605px" className={`${s.audienceImg} ${s.audienceImgWide}`} />
+          </Reveal>
         </div>
       </section>
 

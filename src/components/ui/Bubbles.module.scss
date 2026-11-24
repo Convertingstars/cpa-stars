@@ -1,25 +1,10 @@
 @use 'tokens' as *;
 
-.bubbles {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
 .bubble {
   position: absolute;
+  z-index: 0;
+  pointer-events: none;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
-  animation: float 6s ease-in-out infinite alternate;
-
-  &:nth-child(2n) {
-    animation-duration: 7.5s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
-  }
 }
 
 .pink {
@@ -30,8 +15,14 @@
   background: $c-bubble-lilac;
 }
 
-@keyframes float {
-  to {
-    transform: translate(-50%, calc(-50% - 12px));
+.hideMobile {
+  @include mobile {
+    display: none;
+  }
+}
+
+.mobileOnly {
+  @media (min-width: 768px) {
+    display: none;
   }
 }

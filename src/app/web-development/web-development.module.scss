@@ -20,6 +20,7 @@
 
 /* Intro: rocket + sentence */
 .intro {
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
   padding: 60px 0 50px;
 
   @include mobile {
@@ -44,8 +45,18 @@
   }
 }
 
+.introMedia {
+  min-width: 0;
+
+  @include mobile {
+    order: 2;
+  }
+}
+
 .introImg {
+  display: block;
   width: 100%;
+  height: auto;
   max-width: 312px;
   margin-left: 50px;
 
@@ -54,7 +65,6 @@
   }
 
   @include mobile {
-    order: 2;
     max-width: 290px;
     margin: 0 auto;
   }
@@ -80,6 +90,7 @@
 
 /* Laptop + 3 services */
 .services {
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
   padding: 100px 0 100px;
 
   @include mobile {
@@ -99,18 +110,28 @@
   }
 }
 
+.laptopMedia {
+  min-width: 0;
+
+  @include mobile {
+    order: 2;
+  }
+}
+
 .laptopImg {
+  display: block;
   width: 100%;
+  height: auto;
   max-width: 497px;
-  margin-left: 30px;
+  margin-left: 44px; // matches the old page (x 179 at 1440)
 
   @include tablet {
     margin-left: 0;
   }
 
   @include mobile {
-    order: 2;
-    max-width: 160px;
+    width: 50%;
+    max-width: 358px;
     margin: 0 auto;
   }
 }
@@ -152,6 +173,7 @@
 
     li {
       grid-template-columns: 1fr;
+      justify-items: center;
     }
 
     h3 {
@@ -160,6 +182,7 @@
 
     p {
       grid-column: 1;
+      max-width: none;
       font-size: 16px;
       line-height: 24px;
     }

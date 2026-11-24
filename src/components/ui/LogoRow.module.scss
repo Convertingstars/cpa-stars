@@ -17,14 +17,18 @@
     gap: 30px 50px;
   }
 
+  // phones: two logos per row
   @include mobile {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+    gap: 30px 20px;
 
     img {
       width: auto;
-      height: 52px;
+      max-width: 100%;
+      height: auto;
+      max-height: 52px;
     }
   }
 }

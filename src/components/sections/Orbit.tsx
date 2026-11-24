@@ -29,14 +29,15 @@ export default function Orbit({
   image: Img;
   /** Simplified picture (no painted labels) shown under the list on mobile */
   mobileImage?: Img;
-  items: OrbitItem[];
+  /** Readable list of the labels painted on the picture; leave out to render none */
+  items?: OrbitItem[];
   /** How far (in % of the image width) the picture slides up under the heading: its top is empty */
   pull?: number;
   /** Part of the image height (0..1) that hangs below the section, e.g. feet over the next section */
   overhang?: number;
   /** Edge-to-edge picture (it has its own dark background) */
   full?: boolean;
-  bubbles?: 'dark' | 'darkAlt';
+  bubbles?: 'dark' | 'darkAlt' | 'traffic' | 'offer' | 'why';
 }) {
   const mediaStyle = {
     '--pull': `${pull}%`,
@@ -51,17 +52,19 @@ export default function Orbit({
       <div className={`container ${styles.head}`}>
         <SectionHeading eyebrow={eyebrow} title={title} tone="dark" align="center" className={styles.heading} />
       </div>
-      <ul
-        className={`${styles.items} ${items.some((i) => i.text) ? styles.cards : ''}`}
-        style={{ '--rows': Math.ceil(items.length / 2) } as CSSProperties}
-      >
-        {items.map((item) => (
-          <li key={item.title}>
-            {item.text ? <h3>{item.title}</h3> : item.title}
-            {item.text ? <p>{item.text}</p> : null}
-          </li>
-        ))}
-      </ul>
+      {items?.length ? (
+        <ul
+          className={`${styles.items} ${items.some((i) => i.text) ? styles.cards : ''}`}
+          style={{ '--rows': Math.ceil(items.length / 2) } as CSSProperties}
+        >
+          {items.map((item) => (
+            <li key={item.title}>
+              {item.text ? <h3>{item.title}</h3> : item.title}
+              {item.text ? <p>{item.text}</p> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <div className={styles.media} style={mediaStyle}>
         <Image
           src={image.src}

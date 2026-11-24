@@ -1,13 +1,8 @@
-// Which way of sending form emails is configured (see .env.example). No secrets are returned.
-export type MailMode = 'gmail-oauth' | 'smtp';
-
-export function getMailConfig(env: NodeJS.ProcessEnv = process.env): { mode: MailMode | null; problems: string[] } {
+// Whether form emails can be sent (see .env.example). No secrets are returned.
+export function getMailConfig(env: NodeJS.ProcessEnv = process.env): { problems: string[] } {
   const problems: string[] = [];
-  const hasOAuth = !!(env.GMAIL_USER && env.GMAIL_CLIENT_ID && env.GMAIL_CLIENT_SECRET && env.GMAIL_REFRESH_TOKEN);
-  const hasSmtp = !!(env.SMTP_HOST && env.SMTP_USER && env.SMTP_PASS);
-  const mode: MailMode | null = hasOAuth ? 'gmail-oauth' : hasSmtp ? 'smtp' : null;
-
-  if (!mode) problems.push('no mail transport: set SMTP_HOST/SMTP_USER/SMTP_PASS (or the GMAIL_* OAuth variables)');
+  if (!env.SENDGRID_API_KEY?.trim()) problems.push('SENDGRID_API_KEY is not set');
   if (!env.ADMIN_EMAIL?.trim()) problems.push('ADMIN_EMAIL is not set (where form submissions are sent)');
-  return { mode, problems };
+  if (!env.FROM_EMAIL?.trim()) problems.push('FROM_EMAIL is not set (sender, must be verified in SendGrid)');
+  return { problems };
 }

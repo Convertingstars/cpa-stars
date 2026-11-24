@@ -10,7 +10,7 @@ const EMAIL = 'info@cpa-stars.com';
 export default function ContactPage() {
   return (
     <>
-      <Hero title="Contact Cpa Stars" size="lg" center />
+      <Hero title="Contact Cpa Stars" size="lg" center backdrop="contact" />
 
       <section className={s.request}>
         <div className="container">

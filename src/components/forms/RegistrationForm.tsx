@@ -28,25 +28,27 @@ export default function RegistrationForm() {
         <TextField name="website" type="url" label="Website:" autoComplete="url" />
       </div>
 
-      <h3 className={s.subheading}>Your role:</h3>
-      <input type="hidden" name="role" value={role} />
-      <div className={s.roles} role="group" aria-label="Your role">
-        {ROLES.map((r) => (
-          <button key={r} type="button" className={s.roleBtn} aria-pressed={role === r} onClick={() => setRole(r)}>
-            {r}
-          </button>
-        ))}
+      <div className={s.roleBlock}>
+        <h3 className={s.subheading}>Your role:</h3>
+        <input type="hidden" name="role" value={role} />
+        <div className={s.roles} role="group" aria-label="Your role">
+          {ROLES.map((r) => (
+            <button key={r} type="button" className={s.roleBtn} aria-pressed={role === r} onClick={() => setRole(r)}>
+              {r}
+            </button>
+          ))}
+        </div>
       </div>
 
       <fieldset className={s.set} disabled={role !== 'Advertiser'} hidden={role !== 'Advertiser'}>
         <legend className="sr-only">Advertiser details</legend>
         <div className={s.col}>
-          <OptionGroup name="budget" label="Advertising budget:" options={REG.budget} />
+          <OptionGroup name="budget" label="Advertising budget:" options={REG.budget} oneColumn />
           <TextField name="industry" label="Your industry:" />
-          <OptionGroup name="goals" label="Primary goals:" options={REG.goals} multiple />
+          <OptionGroup name="goals" label="Primary goals:" options={REG.goals} oneColumn />
         </div>
         <div className={`${s.col} ${s.fill}`}>
-          <OptionGroup name="regions" label="Target regions:" options={REG.regions} multiple columns={2} />
+          <OptionGroup name="regions" label="Target regions:" options={REG.regions} />
           <TextArea name="message" label="Your message:" />
         </div>
       </fieldset>
@@ -54,13 +56,13 @@ export default function RegistrationForm() {
       <fieldset className={s.set} disabled={role !== 'Webmaster'} hidden={role !== 'Webmaster'}>
         <legend className="sr-only">Webmaster details</legend>
         <div className={s.col}>
-          <OptionGroup name="trafficSources" label="Traffic sources:" options={REG.trafficSources} multiple />
+          <OptionGroup name="trafficSources" label="Traffic sources:" options={REG.trafficSources} />
           <TextField name="preferredIndustries" label="Preferred industries:" />
-          <OptionGroup name="geo" label="GEO:" options={REG.geo} multiple />
+          <OptionGroup name="geo" label="GEO:" options={REG.geo} />
         </div>
-        <div className={`${s.col} ${s.fill}`}>
-          <OptionGroup name="monthlyTraffic" label="Monthly traffic:" options={REG.monthlyTraffic} />
-          <OptionGroup name="monetization" label="Monetization method:" options={REG.monetization} />
+        <div className={`${s.col} ${s.fill} ${s.fillCompact}`}>
+          <OptionGroup name="monthlyTraffic" label="Monthly traffic:" options={REG.monthlyTraffic} narrowGap />
+          <OptionGroup name="monetization" label="Monetization method:" options={REG.monetization} oneColumn />
           <TextArea name="additionalTools" label="Additional tools:" rows={4} />
         </div>
         <div className={s.full}>

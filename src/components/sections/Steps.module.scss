@@ -2,13 +2,28 @@
 
 .steps {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip; // side bubbles must not widen the page; the top one (.glow) may still stick out
   padding: 98px 0 150px;
   color: $c-white;
   background: $c-dark;
 
   @include mobile {
     padding: 70px 0 60px;
+  }
+}
+
+.glow {
+  position: absolute;
+  left: 35.45%;
+  top: -12.5px;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background: rgb(201, 169, 234);
+  pointer-events: none;
+
+  @include mobile {
+    display: none;
   }
 }
 
@@ -20,20 +35,18 @@
 .list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px 80px;
+  gap: 103px 56px;
   max-width: 1140px;
   margin: 85px auto 0;
-  padding-left: 15px;
 
   li {
     display: grid;
     grid-template-columns: 45px 1fr;
-    gap: 26px;
+    gap: 10px 36px;
     align-items: start;
   }
 
   p {
-    max-width: 470px;
     font-size: 14px;
     line-height: 26px;
     color: rgba(255, 255, 255, 0.62);
@@ -41,7 +54,6 @@
 
   @include tablet {
     gap: 50px 40px;
-    padding-left: 0;
   }
 
   @include mobile {

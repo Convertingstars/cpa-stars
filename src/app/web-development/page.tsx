@@ -5,23 +5,12 @@ import Hero from '@/components/sections/Hero';
 import Orbit from '@/components/sections/Orbit';
 import Portfolio from '@/components/sections/Portfolio';
 import { Arrow } from '@/components/ui/ArrowList';
+import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { pageMetadata } from '@/lib/seo';
 import s from './web-development.module.scss';
 
 export const metadata = pageMetadata('/web-development/');
-
-// Labels painted around the arc of Group-80317 (left column top to bottom, then right column)
-const OFFER = [
-  'Website creation',
-  'Website redesign',
-  'Creation of online stores',
-  'Development of prototypes',
-  'Copywriting',
-  'Mobile apps design',
-  'Landing page creation',
-  'Creatives/banners creation',
-].map((title) => ({ title }));
 
 const SERVICES = [
   {
@@ -69,6 +58,8 @@ export default function WebDevelopmentPage() {
   return (
     <>
       <Hero
+        backdrop="web"
+        mobileCenter
         seoTitle="Professional web development CPA Stars"
         title={
           <>
@@ -81,17 +72,21 @@ export default function WebDevelopmentPage() {
 
       <section className={s.intro}>
         <div className={`container ${s.introGrid}`}>
-          <Image
-            src="/images/2025/02/3d_rocket_flying_with_handphone_illustration_icon_high_quality.webp"
-            alt=""
-            width={848}
-            height={704}
-            sizes="(max-width: 767px) 290px, 312px"
-            className={s.introImg}
-          />
-          <h2 className={s.introText}>
-            Cpa Stars does not just develop websites - we create effective tools for growing your business.
-          </h2>
+          <Reveal animation="fadeInLeft" className={s.introMedia}>
+            <Image
+              src="/images/2025/02/3d_rocket_flying_with_handphone_illustration_icon_high_quality.webp"
+              alt=""
+              width={848}
+              height={704}
+              sizes="(max-width: 767px) 290px, 312px"
+              className={s.introImg}
+            />
+          </Reveal>
+          <Reveal animation="fadeInRight">
+            <h2 className={s.introText}>
+              Cpa Stars does not just develop websites - we create effective tools for growing your business.
+            </h2>
+          </Reveal>
         </div>
       </section>
 
@@ -99,29 +94,30 @@ export default function WebDevelopmentPage() {
         eyebrow="Web development"
         title="What do we offer:"
         image={{ src: '/images/2025/02/Group-80317-scaled.webp', width: 2560, height: 1564 }}
-        items={OFFER}
         pull={10.75}
         overhang={0.261}
-        bubbles="dark"
+        bubbles="offer"
       />
 
       <section className={s.services}>
         <div className={`container ${s.servicesGrid}`}>
-          <Image
-            src="/images/2025/02/3d_rocket_laptop_aset_icon_object_presentation_illustration.webp"
-            alt=""
-            width={1900}
-            height={2220}
-            sizes="(max-width: 767px) 160px, 497px"
-            className={s.laptopImg}
-          />
+          <Reveal animation="fadeInLeft" className={s.laptopMedia}>
+            <Image
+              src="/images/2025/02/3d_rocket_laptop_aset_icon_object_presentation_illustration.webp"
+              alt=""
+              width={1900}
+              height={2220}
+              sizes="(max-width: 767px) 50vw, 497px"
+              className={s.laptopImg}
+            />
+          </Reveal>
           <ul className={s.serviceList}>
             {SERVICES.map((item) => (
-              <li key={item.title}>
+              <Reveal as="li" animation="fadeInRight" key={item.title}>
                 <Arrow className={s.serviceArrow} />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -135,7 +131,7 @@ export default function WebDevelopmentPage() {
         items={WHY_US}
         pull={14.8}
         full
-        bubbles="darkAlt"
+        bubbles="why"
       />
 
       <Portfolio title="Portfolio" images={PORTFOLIO} />

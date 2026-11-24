@@ -14,6 +14,18 @@ $c-violet: #7a52c7;
     }
   }
 
+  // phone: flag + dial code 26px from the left edge (registration form only)
+  :global(.iti__selected-country) {
+    padding-left: 26px;
+  }
+
+  // text fields (63px high like the rest); the phone keeps intl-tel-input's own left padding
+  // for the flag, and the country search inside the phone dropdown is left alone
+  input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='tel']):not([type='search']) {
+    padding: 18px 26px;
+    line-height: 25px;
+  }
+
   textarea {
     font-size: 16px;
     padding: 19px 27px;
@@ -47,20 +59,29 @@ $c-violet: #7a52c7;
 .general {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 44px;
-  margin-bottom: 40px;
+  gap: 27px 44px;
+  margin-bottom: 60px;
 
+  // spacing comes from the grid gap, not from the fields' own margin
   > div {
-    margin-bottom: 27px;
+    margin-bottom: 0;
   }
 
   @include mobile {
     grid-template-columns: 1fr;
+    gap: 20px;
     margin-bottom: 20px;
+  }
+}
 
-    > div {
-      margin-bottom: 20px;
-    }
+// "Your role:" heading + role buttons: spacing through gap instead of margins
+.roleBlock {
+  display: grid;
+  gap: 40px;
+  margin-bottom: 25px;
+
+  .subheading {
+    margin: 0;
   }
 }
 
@@ -68,7 +89,11 @@ $c-violet: #7a52c7;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 20px 44px;
-  margin-bottom: 25px;
+
+  // the two role buttons one under another from 991px down
+  @media (max-width: 991px) {
+    grid-template-columns: 1fr;
+  }
 
   @include mobile {
     gap: 15px;
@@ -109,7 +134,8 @@ $c-violet: #7a52c7;
     display: none;
   }
 
-  @include mobile {
+  // one column from 991px down (phones included)
+  @media (max-width: 991px) {
     grid-template-columns: 1fr;
   }
 }
@@ -124,9 +150,23 @@ $c-violet: #7a52c7;
 .fill > div:last-child {
   flex: 1;
   height: auto;
+  margin-bottom: 27px; // same as the option groups, so both columns end on one line
+
+  // the textarea fills the stretched field, so its bottom lines up with the left column
+  textarea {
+    flex: 1;
+    height: auto;
+    min-height: 200px;
+  }
+}
+
+// webmaster: the right column is already taller, so let "Additional tools" shrink to line up with GEO
+.fillCompact > div:last-child {
+  flex: 1 1 0;
 
   textarea {
-    min-height: 200px;
+    flex: 1 1 0;
+    min-height: 100px;
   }
 }
 

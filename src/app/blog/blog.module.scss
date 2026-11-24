@@ -6,7 +6,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 540px 1fr;
+  grid-template-columns: 0.9fr 1fr;
   align-items: start;
   gap: 30px;
 }
@@ -78,17 +78,17 @@
     padding: 70px 0;
   }
 
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-
   .latest {
     max-width: 640px;
   }
 }
 
 @include mobile {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
   .latestTitle {
     font-size: 22px;
   }
@@ -101,15 +101,6 @@
 
   .cardImg {
     border-radius: 15px;
-  }
-
-  .cardTitle {
-    font-size: 16px;
-    line-height: 20px;
-  }
-
-  .excerpt {
-    margin-top: 6px;
   }
 
   .list {

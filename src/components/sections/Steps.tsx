@@ -6,7 +6,8 @@ import styles from './Steps.module.scss';
 export default function Steps({ eyebrow, title, items }: { eyebrow?: string; title: string; items: string[] }) {
   return (
     <section className={styles.steps}>
-      <Bubbles preset="dark" />
+      <span className={styles.glow} aria-hidden="true" />
+      <Bubbles preset="steps" />
       <div className={`container ${styles.inner}`}>
         <SectionHeading eyebrow={eyebrow} title={title} tone="dark" align="center" />
         <ol className={styles.list}>

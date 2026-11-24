@@ -78,3 +78,10 @@ button {
   white-space: nowrap;
   border: 0;
 }
+
+// intl-tel-input: no focus outline on the country search field (also in the full-screen popup on phones)
+.iti__search-input:focus,
+.iti__search-input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}

@@ -3,10 +3,10 @@
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
   const { getMailConfig } = await import('@/lib/mail-config');
-  const { mode, problems } = getMailConfig();
+  const { problems } = getMailConfig();
   if (problems.length) {
     console.warn(`[forms] Emails from the site forms will NOT be sent: ${problems.join('; ')}. See .env.example.`);
   } else {
-    console.info(`[forms] Form emails are sent via ${mode}.`);
+    console.info('[forms] Form emails are sent via SendGrid.');
   }
 }

@@ -10,11 +10,14 @@
   background: $c-dark;
 }
 
-// Bubbles are clipped here, so the section itself can let the picture hang out
+// Bubbles are clipped at the sides here (the section itself lets the picture hang out);
+// top and bottom stay open so half-circles can stick out of the section
 .clip {
   position: absolute;
+  z-index: 1; // above the picture (the full-width one has its own dark background), below the heading
   inset: 0;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   pointer-events: none;
 }
 

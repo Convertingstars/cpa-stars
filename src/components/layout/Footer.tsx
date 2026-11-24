@@ -15,7 +15,6 @@ const LEGAL = [
   { href: '/term-and-conditions/', label: 'Terms & Conditions' },
   { href: '/privacy-policy/', label: 'Privacy Policy' },
   { href: '/cookie-policy/', label: 'Cookie Policy' },
-  { href: '/refund-policy/', label: 'Refund Policy' },
 ];
 
 export default function Footer() {

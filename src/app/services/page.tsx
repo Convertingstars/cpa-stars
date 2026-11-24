@@ -6,6 +6,7 @@ import Orbit from '@/components/sections/Orbit';
 import Steps from '@/components/sections/Steps';
 import ArrowList from '@/components/ui/ArrowList';
 import LogoRow from '@/components/ui/LogoRow';
+import Reveal from '@/components/ui/Reveal';
 import SectionHeading from '@/components/ui/SectionHeading';
 import { pageMetadata } from '@/lib/seo';
 import s from './services.module.scss';
@@ -26,42 +27,30 @@ const TOOLS = [
   { src: '/images/2025/01/Taboola_logo-1.svg', width: 192, height: 47, alt: 'Taboola' },
 ];
 
-// Labels painted around the arc of Group-80316 (left column top to bottom, then right column)
-const TRAFFIC_SOURCES = [
-  'PPC',
-  'Video',
-  'Email',
-  'Websites',
-  'Contextual',
-  'Social networks',
-  'SEO',
-  'Push',
-  'Native',
-  'Mobile Apps',
-  'Banner/Teaser',
-  'Click/Popunder',
-].map((title) => ({ title }));
-
 export default function ServicesPage() {
   return (
     <>
       <Hero
         seoTitle="Affiliate network for webmasters and advertisers"
         title="Services"
+        mobileCenter
         image={{ src: '/images/2025/02/Group-80311-1-1.webp', width: 2412, height: 2356 }}
       />
 
       <section className={s.financial}>
-        <div className={`container ${s.split}`}>
-          <Image
-            src="/images/2025/02/Group-80312.webp"
-            alt=""
-            width={1520}
-            height={1644}
-            sizes="(max-width: 767px) 90vw, 380px"
-            className={s.financialImg}
-          />
-          <div>
+        {/* on phones the text comes first, then the picture */}
+        <div className={`container ${s.split} ${s.reverse}`}>
+          <Reveal animation="fadeInLeft">
+            <Image
+              src="/images/2025/02/Group-80312.webp"
+              alt=""
+              width={1520}
+              height={1644}
+              sizes="(max-width: 767px) 90vw, 380px"
+              className={s.financialImg}
+            />
+          </Reveal>
+          <Reveal animation="fadeInRight">
             <SectionHeading title="We work with financial services such as:" className={`${s.heading} ${s.narrow}`} />
             <ArrowList
               size="sm"
@@ -70,7 +59,7 @@ export default function ServicesPage() {
             <p className={s.note}>
               CPA Stars is a platform that unites webmasters and advertisers to achieve mutually beneficial results for all parties.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -85,15 +74,17 @@ export default function ServicesPage() {
 
       <section className={s.advantages} aria-label="Advantages">
         <div className={`container ${s.split}`}>
-          <Image
-            src="/images/2025/02/Group-80313.webp"
-            alt=""
-            width={1475}
-            height={2012}
-            sizes="(max-width: 767px) 90vw, 394px"
-            className={s.advImg}
-          />
-          <div>
+          <Reveal animation="fadeInLeft">
+            <Image
+              src="/images/2025/02/Group-80313.webp"
+              alt=""
+              width={1475}
+              height={2012}
+              sizes="(max-width: 767px) 90vw, 394px"
+              className={s.advImg}
+            />
+          </Reveal>
+          <Reveal animation="fadeInRight">
             <SectionHeading title="Advantages of working with Cpa Stars for Advertisers:" className={s.heading} />
             <ArrowList
               size="sm"
@@ -105,10 +96,10 @@ export default function ServicesPage() {
                 'We can also develop promotional materials, landing pages, websites, and creatives for the advertiser’s projects.',
               ]}
             />
-          </div>
+          </Reveal>
         </div>
         <div className={`container ${s.split} ${s.reverse}`}>
-          <div>
+          <Reveal animation="fadeInLeft">
             <SectionHeading title="Advantages of working with Cpa Stars for Webmasters:" className={s.heading} />
             <ArrowList
               size="sm"
@@ -121,15 +112,17 @@ export default function ServicesPage() {
                 'Referral program with an individual approach.',
               ]}
             />
-          </div>
-          <Image
-            src="/images/2025/02/Group-80314.webp"
-            alt=""
-            width={1475}
-            height={2004}
-            sizes="(max-width: 767px) 90vw, 394px"
-            className={`${s.advImg} ${s.advImgRight}`}
-          />
+          </Reveal>
+          <Reveal animation="fadeInRight">
+            <Image
+              src="/images/2025/02/Group-80314.webp"
+              alt=""
+              width={1475}
+              height={2004}
+              sizes="(max-width: 767px) 90vw, 394px"
+              className={`${s.advImg} ${s.advImgRight}`}
+            />
+          </Reveal>
         </div>
       </section>
 
@@ -137,8 +130,8 @@ export default function ServicesPage() {
         eyebrow="Use cases"
         title="Supported traffic sources for webmasters:"
         image={{ src: '/images/2025/02/Group-80316-scaled.webp', width: 2560, height: 1202 }}
-        items={TRAFFIC_SOURCES}
         pull={10.6}
+        bubbles="traffic"
       />
 
       <CtaBand

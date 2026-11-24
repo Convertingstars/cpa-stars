@@ -8,6 +8,7 @@
 /* Global network */
 .about {
   padding: 45px 0 59px;
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
 }
 
 .aboutGrid {
@@ -41,7 +42,7 @@
   }
 }
 
-.aboutImg {
+.aboutMedia {
   width: 100%;
   max-width: 527px;
   justify-self: end;
@@ -53,8 +54,15 @@
   }
 }
 
+.aboutImg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* 8 feature tiles */
 .features {
+  overflow-x: clip; // tiles slide in from outside the page (entrance animation)
   padding: 100px 0 91px;
   background: $c-light;
 
@@ -66,7 +74,7 @@
 .featureGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 57px 0;
+  gap: 60px 15px;
   text-align: center;
 
   img {
@@ -86,10 +94,9 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  // old site: 2 columns with 30px between them, no gap between rows
   @include mobile {
-    gap: 0 30px;
-    padding-inline: 2 * $gutter;
+    gap: 30px 30px;
+    padding-inline: 30px;
 
     img {
       margin-bottom: 15px;
@@ -266,6 +273,7 @@
 
 /* For webmasters / partners */
 .audience {
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
   padding: 100px 0 136px;
 
   @include tablet {
@@ -286,7 +294,7 @@
     grid-template-columns: 1fr;
     gap: 0;
 
-    > img {
+    > .audienceMedia {
       order: 2;
     }
 
@@ -301,12 +309,19 @@
 }
 
 .audienceImg {
+  display: block;
   width: 100%;
+  height: auto;
   max-width: 555px;
 
   @include mobile {
     max-width: none;
   }
+}
+
+// wrapper of the picture (entrance animation); the picture keeps its own sizing
+.audienceMedia {
+  min-width: 0;
 }
 
 // the "For Partners" picture is wider and sticks out of the container on the right

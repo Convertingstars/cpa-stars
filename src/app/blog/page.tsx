@@ -17,6 +17,7 @@ export default function BlogPage() {
         seoTitle="CPA Stars affiliate network blog articles"
         title="Blog"
         size="xxl"
+        mobileCenter
         image={{ src: '/images/2025/02/Group-80319-scaled.webp', width: 2560, height: 2426 }}
       />
 

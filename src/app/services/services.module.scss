@@ -30,7 +30,8 @@
 
 /* We work with financial services */
 .financial {
-  padding: 40px 0 0;
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
+  padding: 40px 0 60px;
 
   ul {
     gap: 20px;
@@ -44,7 +45,9 @@
 }
 
 .financialImg {
+  display: block;
   width: 100%;
+  height: auto;
   max-width: 380px;
   margin-left: 15px;
 
@@ -87,6 +90,7 @@
 
 /* Advantages for advertisers / webmasters */
 .advantages {
+  overflow-x: clip; // the blocks slide in from outside the page (entrance animation)
   padding-bottom: 106px;
 
   > div + div {
@@ -109,7 +113,9 @@
 }
 
 .advImg {
+  display: block;
   width: 100%;
+  height: auto;
   max-width: 394px;
   margin-left: -50px;
 
@@ -124,11 +130,9 @@
 }
 
 .advImgRight {
-  justify-self: end;
-  margin: 0 15px 0 0;
+  margin: 0 15px 0 auto; // right-aligned in its column
 
   @include mobile {
-    justify-self: center;
     margin: 0 auto;
   }
 }

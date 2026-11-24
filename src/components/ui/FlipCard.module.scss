@@ -9,7 +9,7 @@
 
 .inner {
   position: relative;
-  aspect-ratio: 600 / 540;
+  aspect-ratio: 410 / 310;
   transform-style: preserve-3d;
   transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
@@ -39,32 +39,56 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 90px 60px 40px;
+  padding: 30px 60px;
   border-radius: 10px;
-  background-color: #eabc85;
-  background-size: cover;
-  background-position: center top;
   text-align: center;
   color: $c-white;
 
   p {
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 30px;
+    margin: 0 0 25px;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 141%;
+  }
+}
+
+// Round avatar above the title: white circle behind the picture
+.avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 41.912px;
+  height: 41.912px;
+  margin-bottom: 22px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 41.912px;
+    height: 41.912px;
+    border-radius: 50%;
+    background: #fff;
+  }
+
+  img {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
   }
 }
 
 .title {
-  margin-bottom: 10px;
-  font-size: 21px;
+  margin: 0 0 14px;
+  font-size: 14px;
   font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.5px;
+  line-height: 120%;
   text-transform: uppercase;
+  color: $c-white;
 }
 
 .action {
-  margin-top: 10px;
 
   button,
   a {
@@ -85,23 +109,9 @@
   }
 }
 
-// touch screens: no flipping, show the back side under the image
-@media (hover: none) {
-  .inner {
-    aspect-ratio: auto;
-  }
-
-  .front,
-  .back {
-    position: relative;
-    backface-visibility: visible;
-  }
-
-  .back {
-    transform: none;
-    margin-top: 10px;
-    padding: 80px 24px 30px;
-  }
+// turned over by a tap (touch screens)
+.flipped .inner {
+  transform: rotateY(180deg);
 }
 
 // Mobile, like the old site: full-width square cards, 360px high
@@ -112,16 +122,6 @@
 
   .inner {
     aspect-ratio: auto;
-    height: 360px;
-  }
-}
-
-@media (hover: none) and (max-width: $bp-mobile) {
-  .inner {
-    height: auto;
-  }
-
-  .front {
     height: 360px;
   }
 }

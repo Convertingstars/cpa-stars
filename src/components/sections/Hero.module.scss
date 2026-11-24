@@ -8,10 +8,28 @@
   display: flex;
   align-items: center;
   color: $c-white;
-  background-color: $c-dark;
-  // soft pink glow behind the character (was a 830 KB PNG overlay on the old site)
-  background-image: radial-gradient(42% 55% at 72% 50%, rgba(255, 110, 190, 0.22), rgba(255, 110, 190, 0) 70%),
-    radial-gradient(60% 70% at 85% 40%, rgba(173, 95, 255, 0.12), rgba(173, 95, 255, 0) 70%);
+  background-color: #26272b;
+}
+
+// Section background picture and the pink overlay of the old site (see HeroBackdrop in Hero.tsx)
+.bg {
+  pointer-events: none;
+  object-fit: contain;
+}
+
+.bgCenter {
+  object-position: center center;
+}
+
+.bgBottom {
+  object-position: bottom center;
+}
+
+.overlay {
+  pointer-events: none;
+  object-fit: cover;
+  object-position: 254px -100px;
+  opacity: 0.47;
 }
 
 .noImage {
@@ -34,6 +52,12 @@
 
 .center .text {
   text-align: center;
+}
+
+.mobileCenter .text {
+  @include mobile {
+    text-align: center;
+  }
 }
 
 .title {
@@ -74,13 +98,14 @@
     align-items: center;
     gap: 15px;
 
+    // Elementor divider of the old site: 46×13px (40px on phones), #FFC3DE, radius 25px
     &::before {
       content: '';
       flex-shrink: 0;
       width: 46px;
-      height: 10px;
-      border-radius: 10px;
-      background: $c-pink;
+      height: 13px;
+      border-radius: 25px;
+      background: #ffc3de;
     }
   }
 
@@ -148,7 +173,7 @@
   }
 
   .xxl {
-    font-size: 80px;
+    font-size: 50px;
   }
 
   .lg {
