@@ -7,6 +7,6 @@ export async function register() {
   if (problems.length) {
     console.warn(`[forms] Emails from the site forms will NOT be sent: ${problems.join('; ')}. See .env.example.`);
   } else {
-    console.info('[forms] Form emails are sent via SendGrid.');
+    console.info('[forms] Form emails are sent via Brevo.');
   }
 }

@@ -15,7 +15,6 @@
     "check": "pnpm lint && pnpm typecheck && pnpm build"
   },
   "dependencies": {
-    "@sendgrid/mail": "^8.1.6",
     "gray-matter": "^4.0.3",
     "intl-tel-input": "^29.5.11",
     "marked": "^18.2.1",
